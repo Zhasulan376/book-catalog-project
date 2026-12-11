@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: book-catalog-api
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm run server
+    envVars:
+      - key: NODE_VERSION
+        value: 24

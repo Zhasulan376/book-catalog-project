@@ -83,9 +83,18 @@ npm run build
 
 `dist/` папкасын Netlify/Vercel/GitHub Pages-ке орналастыруға болады. SPA routes үшін fallback жеткізу керек. JSON API-ны бөлек host/serveless-пен орналастырып, `API_URL` мәнін production URL-ға ауыстыру қажет.
 
-## Жұмыс бөлісу
+## Жұмыс авторы
 
-Екі студент жұмыс істейді деп болжалған: біреуі каталог/API/routing бөлігін, екіншісі Context/forms/testing/accessibility бөлігін жауапкершілікке алады. Қорытынды README-де нақты Git identity және commit жинақтарына сәйкес жандарды толтырып қою керек.
+Жоба бір студент: GitHub пайдаланушысы `Zhasulan376` тарапынан толық дайындалды. Барлық функционалдық талаптар, компонент құрылымы, API интеграциясы, тесттер және құжаттама осы автордың жауапкершілігінде.
+
+### Feature branch жұмыс тәртібі
+
+1. `main` branch қалпында жаңарту немесе feature branch жасау.
+2. Өзгерісті бөлек feature branch-та жасау.
+3. GitHub Desktop-та өзгерісті тексеріп, мағыналы commit summary жазу.
+4. Branch-ты GitHub-қа Publish/Push жасау.
+5. GitHub-та feature branch-тен `main` branch-қа Pull Request ашу.
+6. Pull Request арқылы review жасап, merge ету.
 
 ## External acknowledgement
 

@@ -2,6 +2,12 @@
 
 Кітаптарды іздеуге, жанр және сорттау арқылы сүзуге, таңдаулыларға қосуға, жаңа кітап және кері байланыс формасын толтыруға арналған React SPA.
 
+## Live demo
+
+https://my-app-mu-brown-78.vercel.app
+
+Production API: https://my-app-mu-brown-78.vercel.app/api/books
+
 ## Орнату
 
 ```bash
@@ -53,7 +59,7 @@ npm run build
 - **State:** деректік форма және іздеу үшін `useState`; theme/language/favourites үшін Context API.
 - **Advanced pattern:** `DetailsLayout` compound component pattern.
 - **Performance:** `React.memo`, `useMemo`, `useCallback` және route/component lazy loading.
-- **REST:** json-server арқылы GET, POST, PATCH және DELETE.
+- **REST:** Vercel serverless `/api/books` endpoints арқылы GET, POST, PATCH және DELETE. Local development-та json-server де қолжетімді.
 - **Accessibility:** semantic HTML, visible focus, keyboard controls және ARIA states.
 
 ## Тесттер
@@ -64,11 +70,23 @@ npm run build
 - 3 component test: EmptyState, ErrorState және FilterBar.
 - 2 interaction test: іздеу жазу және кітап формасын жіберу.
 
+Тексеру нәтижелері:
+
+- `npm test`: 8/8 тест өтіп тұр.
+- `npm run lint`: қатесіз.
+- `npm run build`: production build сәтті.
+- Lighthouse `/books`: Accessibility score **96/100**.
+- Browser тексерісі: POST және DELETE операциялары жұмыс істеді; сынақ дерегі өшірілді.
+- 360, 768 және 1280 px: көлденең overflow табылмады.
+- `/definitely-missing`: 404 беті дұрыс ашылады.
+
+Толық нәтижелер: `lighthouse-accessibility.json` және `lighthouse-accessibility.html`.
+
 ## Қолданылған технологиялар
 
 - React 19
 - React Router 7
-- Vite 8
+- Vite 7.3.1
 - json-server
 - Vitest және React Testing Library
 - ESLint
@@ -81,7 +99,7 @@ Production build:
 npm run build
 ```
 
-`dist/` папкасын Netlify/Vercel/GitHub Pages-ке орналастыруға болады. SPA routes үшін fallback жеткізу керек. JSON API-ны бөлек host/serveless-пен орналастырып, `API_URL` мәнін production URL-ға ауыстыру қажет.
+Vercel project `dist` outputDirectory ретінде build жасайды. SPA routes үшін `vercel.json` fallback орнатылған. Деректер production `/api/books` және `/api/books/:id` serverless endpoints арқылы өңделеді.
 
 ## Жұмыс авторы
 

@@ -14,7 +14,9 @@ Compound component ретінде `DetailsLayout`, `DetailsLayout.Content` жә�
 ## 4. Тесттеу және қолжетімділік
 Жүйеде 8 Vitest/RTL тесті бар: 3 utility unit, 3 component және 2 user interaction. Жеке тесттер іздеу, сүзу, сорттау, state хабарлары және форма submit сценарийлерін тексереді.
 
-UI-де semantic tags, label мәтіндері, visible focus, alert/status хабарлары және keyboard басқаруға қолжетімді кнопкалар қолданылған. Lighthouse және тек keyboard walkthrough өткізуге алдын ала тексеру нәтижелерін жариялау керек.
+UI-де semantic tags, label мәтіндері, visible focus, alert/status хабарлары және keyboard басқаруға қолжетімді кнопкалар қолданылған. Lighthouse `/books` бетінде **96/100** accessibility score берді. 360, 768 және 1280 px еніне сыналғанда көлденең overflow болмады. Browser walkthrough POST, DELETE, іздеу және 404 route сценарийлерін тексерді; сынақ кітабы кейін өшірілді.
 
 ## 5. Техникалық шектеулер
-Қолданба қазіргі уақытта localhost json-server қолдайды. Deployment кезінде API бөлек орналастырылып, `API_URL` production URL-ына ауыстырылуы тиіс. Фотосуреттер жоқ және кітаптарды кітапхана ішіне кішкентай дерек жиынының үлгісімен толтырады.
+Жергілікті режимде localhost json-server қолданылады. Production режимде Vercel serverless `/api/books` endpoints жұмыс істейді. Фотосуреттер жоқ және кітаптар демонстрациялық дерек жиынымен толтырылған.
+
+Тікелей live deployment: https://my-app-mu-brown-78.vercel.app

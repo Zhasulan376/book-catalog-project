@@ -1,11 +1,12 @@
 import { useNavigate } from 'react-router-dom';
 import { BookForm } from '../components/BookForm';
+import { API_URL } from '../config';
 
 export default function AddBookPage() {
   const navigate = useNavigate();
 
   const addBook = async (book) => {
-    const response = await fetch('http://localhost:3001/books', {
+    const response = await fetch(API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(book),

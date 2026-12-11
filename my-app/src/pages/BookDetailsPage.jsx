@@ -4,15 +4,16 @@ import { DetailsLayout } from '../components/DetailsLayout';
 import { BookForm } from '../components/BookForm';
 import { EmptyState, ErrorState, LoadingState } from '../components/StatusState';
 import { useFetch } from '../hooks/useFetch';
+import { API_URL } from '../config';
 
 export default function BookDetailsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const [editing, setEditing] = useState(false);
-  const { data: book, setData, loading, error } = useFetch(`http://localhost:3001/books/${id}`);
+  const { data: book, setData, loading, error } = useFetch(`${API_URL}/${id}`);
 
   const updateBook = async (values) => {
-    const response = await fetch(`http://localhost:3001/books/${id}`, {
+    const response = await fetch(`${API_URL}/${id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(values),
@@ -24,7 +25,7 @@ export default function BookDetailsPage() {
   };
 
   const deleteBook = async () => {
-    const response = await fetch(`http://localhost:3001/books/${id}`, { method: 'DELETE' });
+    const response = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
     if (response.ok) navigate('/books');
   };
 

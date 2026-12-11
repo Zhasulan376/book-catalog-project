@@ -2,10 +2,11 @@ import { BookCard } from '../components/BookCard';
 import { EmptyState, ErrorState, LoadingState } from '../components/StatusState';
 import { useApp } from '../context/AppContext';
 import { useFetch } from '../hooks/useFetch';
+import { API_URL } from '../config';
 
 export default function FavouritesPage() {
   const { favourites } = useApp();
-  const { data, loading, error } = useFetch('http://localhost:3001/books');
+  const { data, loading, error } = useFetch(API_URL);
   const favouriteBooks = data.filter((book) => favourites.includes(book.id));
 
   return (

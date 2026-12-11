@@ -3,9 +3,10 @@ import { BookCard } from '../components/BookCard';
 import { FilterBar } from '../components/FilterBar';
 import { EmptyState, ErrorState, LoadingState } from '../components/StatusState';
 import { useFetch } from '../hooks/useFetch';
+import { API_URL } from '../config';
 
 export default function BooksPage() {
-  const { data, setData, loading, error } = useFetch('http://localhost:3001/books');
+  const { data, setData, loading, error } = useFetch(API_URL);
   const [search, setSearch] = useState('');
   const [genre, setGenre] = useState('All');
   const [sort, setSort] = useState('title');
@@ -25,7 +26,7 @@ export default function BooksPage() {
   }, [data, search, genre, sort]);
 
   const handleDelete = useCallback(async (id) => {
-    const response = await fetch(`http://localhost:3001/books/${id}`, { method: 'DELETE' });
+    const response = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
     if (response.ok) setData((current) => current.filter((book) => book.id !== id));
   }, [setData]);
 

@@ -11,7 +11,7 @@ const AddBookPage = lazy(() => import('./pages/AddBookPage'));
 const FeedbackPage = lazy(() => import('./pages/FeedbackPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
-const API_URL = 'http://localhost:3001/books';
+const API_URL = '/api/books';
 
 const initialForm = {
   title: '',

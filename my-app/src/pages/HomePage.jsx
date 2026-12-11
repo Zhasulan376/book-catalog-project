@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom';
 import { useFetch } from '../hooks/useFetch';
 import { LoadingState, ErrorState, EmptyState } from '../components/StatusState';
+import { API_URL } from '../config';
 
 export default function HomePage() {
-  const { data, loading, error } = useFetch('http://localhost:3001/books');
+  const { data, loading, error } = useFetch(API_URL);
 
   return (
     <section>

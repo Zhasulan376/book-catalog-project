@@ -1,6 +1,6 @@
 # Кітап каталогы
 
-Кітаптарды іздеуге, жанр және сорттау арқылы сүзуге, таңдаулыларға қосуға, жаңа кітап және кері байланыс формасын толтыруға арналған React SPA. Каталогта 30 кітап және 18 жанр бар; әр кітапқа тұрақты CSS cover art және нақты рейтингі көрсетіледі.
+Кітаптарды іздеуге, жанр және сорттау арқылы сүзуге, таңдаулыларға қосуға, жаңа кітап және кері байланыс формасын толтыруға арналған React SPA. Каталогта 100 кітап және Open Library деректері бар; 30 кітап static fallback ретінде сақталған, 70 кітап public API adapter арқылы динамикалық жүктеледі.
 
 ## Live demo
 
@@ -61,7 +61,7 @@ npm run build
 - **Performance:** `React.memo`, `useMemo`, `useCallback` және route/component lazy loading.
 - **REST:** Vercel serverless `/api/books` endpoints арқылы GET, POST, PATCH және DELETE. Static catalog module live 500 runtime қатеін болдырмайды; local development-та json-server де қолжетімді.
 - **Languages:** қазақша, ағылшынша және орысша интерфейс state арқылы ауысады.
-- **Catalog:** 30 кітап, 18 жанр, cover URL және CSS cover fallback.
+- **Catalog:** 100 кітап, Open Library adapter және CSS cover fallback.
 - **Accessibility:** semantic HTML, visible focus, keyboard controls және ARIA states.
 
 ## Тесттер
@@ -79,9 +79,9 @@ npm run build
 - `npm run build`: production build сәтті.
 - Lighthouse `/books`: Accessibility score **96/100**.
 - Browser тексерісі: POST және DELETE операциялары жұмыс істеді; сынақ дерегі өшірілді.
-- 360, 768 және 1280 px: көлденең overflow табылмады; 30 карточка көрсетілді.
+- 360, 768 және 1280 px: көлденең overflow табылмады; 100 карточка көрсетілді.
 - Тілдер: қазақша, ағылшынша және орысша; selector арқылы браузерде аударылған UI күйі өзгереді.
-- Cover дерегі: 30 кітаптың әрқайсысында cover URL және CSS cover fallback бар.
+- Cover дерегі: ISBN cover URL және CSS cover fallback бар; Open Library дерегі динамикалық жүктеледі.
 - `/definitely-missing`: 404 беті дұрыс ашылады.
 - Routing cleanup соңында lint, build және 8/8 тест сәтті өтіп тұр.
 

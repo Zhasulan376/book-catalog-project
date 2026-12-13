@@ -17,6 +17,6 @@ Compound component ретінде `DetailsLayout`, `DetailsLayout.Content` жә�
 UI-де ақ/қара негізгі палитра, бронза акцент, қасиетті CSS cover art, қазақ/ағылшын/орыс тілдері, semantic tags, label мәтіндері, visible focus, alert/status хабарлары және keyboard басқаруға қолжетімді кнопкалар қолданылған. Барлық 30 кітапқа cover URL және CSS fallback берілген. Lighthouse `/books` бетінде **96/100** accessibility score берді. 360, 768 және 1280 px еніне сыналғанда 30 карточка және 18 жанрмен көлденең overflow болмады. Browser walkthrough POST, DELETE, іздеу және 404 route сценарийлерін тексерді; сынақ кітабы кейін өшірілді.
 
 ## 5. Техникалық шектеулер
-Жергілікті режимде localhost json-server қолданылады. Production режимде Vercel serverless `/api/books` endpoints static catalog module арқылы жұмыс істейді, сондықтан runtime filesystem/JSON parse қатесі болдырмайды. Кітап каталогында 30 кітап және 18 жанр бар.
+Жергілікті режимде localhost json-server қолданылады. Production режимде Vercel serverless `/api/books` endpoints static catalog module арқылы жұмыс істейді, сондықтан runtime filesystem/JSON parse қатесі болдырмайды. Кітап каталогында 100 кітап және Open Library public adapter дерегі бар.
 
 Тікелей live deployment: https://my-app-mu-brown-78.vercel.app

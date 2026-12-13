@@ -1,13 +1,8 @@
-import fs from 'node:fs';
-import path from 'node:path';
+import { catalog } from './catalog.js';
 
-let cachedBooks;
+const cachedBooks = catalog.map((book) => ({ ...book }));
 
 function getBooks() {
-  if (!cachedBooks) {
-    const dbPath = path.join(process.cwd(), 'db.json');
-    cachedBooks = JSON.parse(fs.readFileSync(dbPath, 'utf8')).books;
-  }
   return cachedBooks;
 }
 

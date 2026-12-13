@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { useLanguageText } from '../i18n';
 
-export const BookCard = memo(function BookCard({ book, onDelete }) {
+export const BookCard = memo(function BookCard({ book }) {
   const { language, favourites, toggleFavourite } = useApp();
   const text = useLanguageText(language);
   const favourite = favourites.includes(book.id);
@@ -44,7 +44,6 @@ export const BookCard = memo(function BookCard({ book, onDelete }) {
         <button className={`btn ${favourite ? 'btn--secondary' : 'btn--primary'}`} type="button" onClick={() => toggleFavourite(book.id)} aria-pressed={favourite}>
           {favourite ? text.removeFavourite : text.addFavourite}
         </button>
-        {onDelete && <button className="btn btn--danger" type="button" onClick={() => onDelete(book.id)}>{text.delete}</button>}
       </div>
     </article>
   );

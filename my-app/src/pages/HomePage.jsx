@@ -19,7 +19,6 @@ export default function HomePage() {
           <p>{text.heroLead}</p>
           <div className="home-hero__actions">
             <Link className="btn btn--primary" to="/books">{text.viewCatalog}</Link>
-            <Link className="btn btn--secondary" to="/add">{text.add}</Link>
           </div>
         </div>
         <div className="home-hero__books" aria-label="Таңдаулы кітабтар">

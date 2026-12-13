@@ -59,7 +59,9 @@ npm run build
 - **State:** деректік форма және іздеу үшін `useState`; theme/language/favourites үшін Context API.
 - **Advanced pattern:** `DetailsLayout` compound component pattern.
 - **Performance:** `React.memo`, `useMemo`, `useCallback` және route/component lazy loading.
-- **REST:** Vercel serverless `/api/books` endpoints арқылы GET, POST, PATCH және DELETE. Local development-та json-server де қолжетімді.
+- **REST:** Vercel serverless `/api/books` endpoints арқылы GET, POST, PATCH және DELETE. Static catalog module live 500 runtime қатеін болдырмайды; local development-та json-server де қолжетімді.
+- **Languages:** қазақша, ағылшынша және орысша интерфейс state арқылы ауысады.
+- **Catalog:** 30 кітап, 18 жанр, cover URL және CSS cover fallback.
 - **Accessibility:** semantic HTML, visible focus, keyboard controls және ARIA states.
 
 ## Тесттер

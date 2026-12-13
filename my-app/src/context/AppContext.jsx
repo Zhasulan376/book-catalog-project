@@ -4,7 +4,6 @@ import { useLocalStorage } from '../hooks/useLocalStorage';
 const AppContext = createContext(null);
 
 export function AppProvider({ children }) {
-  const [theme, setTheme] = useLocalStorage('book-theme', 'light');
   const [language, setLanguage] = useLocalStorage('book-language', 'kk');
   const [favourites, setFavourites] = useLocalStorage('book-favourites', []);
 
@@ -15,19 +14,24 @@ export function AppProvider({ children }) {
   }, [setFavourites]);
 
   const value = useMemo(() => ({
-    theme,
-    setTheme,
     language,
     setLanguage,
     favourites,
     toggleFavourite,
-  }), [theme, language, favourites, toggleFavourite, setTheme, setLanguage]);
+  }), [language, favourites, toggleFavourite, setLanguage]);
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }
 
 export function useApp() {
   const context = useContext(AppContext);
-  if (!context) throw new Error('useApp must be used inside AppProvider');
+  if (!context) {
+    return {
+      language: 'kk',
+      setLanguage: () => {},
+      favourites: [],
+      toggleFavourite: () => {},
+    };
+  }
   return context;
 }

@@ -1,10 +1,15 @@
 import { useState } from 'react';
+import { useApp } from '../context/AppContext';
+import { useLanguageText } from '../i18n';
 
 const initialForm = {
   title: '', author: '', genre: '', year: new Date().getFullYear(), rating: 4.5, pages: 250, description: '',
 };
 
-export function BookForm({ onSubmit, submitLabel = 'Кітап қосу', initialValues = initialForm }) {
+export function BookForm({ onSubmit, submitLabel, initialValues = initialForm }) {
+  const { language } = useApp();
+  const text = useLanguageText(language);
+  submitLabel ||= text.add;
   const [form, setForm] = useState(initialValues);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -47,18 +52,18 @@ export function BookForm({ onSubmit, submitLabel = 'Кітап қосу', initia
 
   return (
     <form className="panel book-form" onSubmit={handleSubmit} noValidate>
-      {submitted && <p className="success-message" role="status">Әрекет сәтті орындалды.</p>}
+      {submitted && <p className="success-message" role="status">{text.success}</p>}
       {error && <p className="field-error" role="alert">{error}</p>}
       <div className="book-form__grid">
-        <label><span>Кітап атауы *</span><input className="input" name="title" value={form.title} onChange={handleChange} /></label>
-        <label><span>Авторы *</span><input className="input" name="author" value={form.author} onChange={handleChange} /></label>
-        <label><span>Жанры *</span><input className="input" name="genre" value={form.genre} onChange={handleChange} /></label>
-        <label><span>Шыққан жылы</span><input className="input" type="number" name="year" value={form.year} onChange={handleChange} /></label>
-        <label><span>Рейтинг 0–5</span><input className="input" type="number" min="0" max="5" step="0.1" name="rating" value={form.rating} onChange={handleChange} /></label>
-        <label><span>Бет саны *</span><input className="input" type="number" min="1" name="pages" value={form.pages} onChange={handleChange} /></label>
-        <label className="book-form__full"><span>Сипаттамасы</span><textarea className="textarea" name="description" rows="4" value={form.description} onChange={handleChange} /></label>
+        <label><span>{text.titleRequired} *</span><input className="input" name="title" value={form.title} onChange={handleChange} /></label>
+        <label><span>{text.authorRequired} *</span><input className="input" name="author" value={form.author} onChange={handleChange} /></label>
+        <label><span>{text.genreRequired} *</span><input className="input" name="genre" value={form.genre} onChange={handleChange} /></label>
+        <label><span>{text.year}</span><input className="input" type="number" name="year" value={form.year} onChange={handleChange} /></label>
+        <label><span>{text.rating}</span><input className="input" type="number" min="0" max="5" step="0.1" name="rating" value={form.rating} onChange={handleChange} /></label>
+        <label><span>{text.pages} *</span><input className="input" type="number" min="1" name="pages" value={form.pages} onChange={handleChange} /></label>
+        <label className="book-form__full"><span>{text.description}</span><textarea className="textarea" name="description" rows="4" value={form.description} onChange={handleChange} /></label>
       </div>
-      <button className="btn btn--primary book-form__submit" type="submit" disabled={!valid || submitting}>{submitting ? 'Сақталуда...' : submitLabel}</button>
+      <button className="btn btn--primary book-form__submit" type="submit" disabled={!valid || submitting}>{submitting ? text.saving : submitLabel}</button>
     </form>
   );
 }

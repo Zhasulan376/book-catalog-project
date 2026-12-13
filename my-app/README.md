@@ -78,6 +78,8 @@ npm run build
 - Lighthouse `/books`: Accessibility score **96/100**.
 - Browser тексерісі: POST және DELETE операциялары жұмыс істеді; сынақ дерегі өшірілді.
 - 360, 768 және 1280 px: көлденең overflow табылмады; 30 карточка көрсетілді.
+- Тілдер: қазақша, ағылшынша және орысша; selector арқылы браузерде аударылған UI күйі өзгереді.
+- Cover дерегі: 30 кітаптың әрқайсысында cover URL және CSS cover fallback бар.
 - `/definitely-missing`: 404 беті дұрыс ашылады.
 - Routing cleanup соңында lint, build және 8/8 тест сәтті өтіп тұр.
 

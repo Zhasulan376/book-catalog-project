@@ -5,10 +5,14 @@ import { BookForm } from '../components/BookForm';
 import { EmptyState, ErrorState, LoadingState } from '../components/StatusState';
 import { useFetch } from '../hooks/useFetch';
 import { API_URL } from '../config';
+import { useApp } from '../context/AppContext';
+import { useLanguageText } from '../i18n';
 
 export default function BookDetailsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { language } = useApp();
+  const text = useLanguageText(language);
   const [editing, setEditing] = useState(false);
   const { data: book, setData, loading, error } = useFetch(`${API_URL}/${id}`);
 
@@ -35,7 +39,7 @@ export default function BookDetailsPage() {
 
   return (
     <section>
-      <Link className="back-link" to="/books">← Барлық кітаптарға</Link>
+      <Link className="back-link" to="/books">← {text.backBooks}</Link>
       <DetailsLayout>
         <DetailsLayout.Content>
           {!editing ? (
@@ -53,9 +57,9 @@ export default function BookDetailsPage() {
           )}
         </DetailsLayout.Content>
         <DetailsLayout.Actions>
-          {!editing && <button className="btn btn--primary" type="button" onClick={() => setEditing(true)}>Өңдеу</button>}
-          {editing && <button className="btn btn--secondary" type="button" onClick={() => setEditing(false)}>Өзгерісті болдырмау</button>}
-          <button className="btn btn--danger" type="button" onClick={deleteBook}>Кітапты өшіру</button>
+          {!editing && <button className="btn btn--primary" type="button" onClick={() => setEditing(true)}>{text.edit}</button>}
+          {editing && <button className="btn btn--secondary" type="button" onClick={() => setEditing(false)}>{text.cancel}</button>}
+          <button className="btn btn--danger" type="button" onClick={deleteBook}>{text.deleteBook}</button>
         </DetailsLayout.Actions>
       </DetailsLayout>
     </section>

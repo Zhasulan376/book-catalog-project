@@ -4,8 +4,12 @@ import { FilterBar } from '../components/FilterBar';
 import { EmptyState, ErrorState, LoadingState } from '../components/StatusState';
 import { useFetch } from '../hooks/useFetch';
 import { API_URL } from '../config';
+import { useApp } from '../context/AppContext';
+import { useLanguageText } from '../i18n';
 
 export default function BooksPage() {
+  const { language } = useApp();
+  const text = useLanguageText(language);
   const { data, setData, loading, error } = useFetch(API_URL);
   const [search, setSearch] = useState('');
   const [genre, setGenre] = useState('All');
@@ -32,7 +36,7 @@ export default function BooksPage() {
 
   return (
     <section>
-      <h1 className="page-title">Барлық кітаптар</h1>
+      <h1 className="page-title">{text.allBooks}</h1>
       <FilterBar search={search} genre={genre} sort={sort} genres={genres} onSearch={setSearch} onGenre={setGenre} onSort={setSort} />
       {loading && <LoadingState />}
       {error && <ErrorState message={error} />}

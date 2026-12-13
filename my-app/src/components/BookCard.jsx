@@ -8,11 +8,23 @@ export const BookCard = memo(function BookCard({ book, onDelete }) {
 
   return (
     <article className="book-card">
-      <div>
+      <div className="book-card__cover-wrap">
+        <div
+          className="book-card__cover book-card__cover-art"
+          style={{ '--cover-color': book.coverColor || '#111827' }}
+          role="img"
+          aria-label={`${book.title} кітабының мұқабасы`}
+        >
+          <span className="book-card__cover-year">{book.year}</span>
+          <strong>{book.title}</strong>
+          <small>{book.author}</small>
+        </div>
+        <span className="book-card__genre">{book.genre}</span>
+      </div>
+      <div className="book-card__body">
         <h2 className="book-card__title">{book.title}</h2>
-        <p className="book-card__meta"><strong>Авторы:</strong> {book.author}</p>
-        <p className="book-card__meta"><strong>Жанры:</strong> {book.genre} ({book.year})</p>
-        <p className="book-card__meta"><strong>Рейтинг:</strong> {book.rating} / 5</p>
+        <p className="book-card__meta">{book.author}</p>
+        <div className="book-card__rating"><span aria-hidden="true">★</span> {book.rating} <small>/ 5</small></div>
       </div>
       <div className="book-card__actions">
         <Link to={`/books/${book.id}`}>Толығырақ</Link>

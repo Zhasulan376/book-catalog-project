@@ -4,7 +4,7 @@ import { useLocalStorage } from '../hooks/useLocalStorage';
 const AppContext = createContext(null);
 
 export function AppProvider({ children }) {
-  const [theme, setTheme] = useLocalStorage('book-theme', 'dark');
+  const [theme, setTheme] = useLocalStorage('book-theme', 'light');
   const [language, setLanguage] = useLocalStorage('book-language', 'kk');
   const [favourites, setFavourites] = useLocalStorage('book-favourites', []);
 

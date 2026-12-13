@@ -1,7 +1,7 @@
 # Кітап каталогы: Жоба есебі
 
 ## 1. Тақырып және мақсат
-Жоба кітап каталогын іздеу, жанр бойынша сүзу, сорттау, қосу, өңдеу, өшіру және таңдаулыға сақтау үшін жасалған. Негізгі пайдаланушылар кітап атауын немесе авторын жылдам іздегісі келетін оқырмандар және каталогты өздері толтырғысы келетін қолданушылар.
+Жоба кітап каталогын іздеу, жанр бойынша сүзу, сорттау, қосу, өңдеу, өшіру және таңдаулыға сақтау үшін жасалған. Каталогта 30 кітап және 18 жанр бар. Негізгі пайдаланушылар кітап атауын немесе авторын жылдам іздегісі келетін оқырмандар және каталогты өздері толтырғысы келетін қолданушылар.
 
 ## 2. Құрам және маршруттар
 Қолданба 7 route қолданады: басты бет, каталог, details/:id, favourites, add, feedback және 404. UI layout, card, filter, form, status және compound details компоненттерімен құрастырылған.
@@ -9,12 +9,12 @@
 `useState` іздеу, сорт, форма және экран күйін сақтайды. Context API theme, language және favourites сияқты бірнеше бетке ортақ деректерді ұсынады. json-server деректер жүктелуі үшін `useFetch` custom hookы қолданылады.
 
 ## 3. Қолданылған advanced және performance шешімдері
-Compound component ретінде `DetailsLayout`, `DetailsLayout.Content` және `DetailsLayout.Actions` қолданылады. Performance үшін route lazy loading, `BookCard` үшін `React.memo`, filtered/sorted дерек үшін `useMemo`, өшіру callback үшін `useCallback` қолданылған.
+Compound component ретінде `DetailsLayout`, `DetailsLayout.Content` және `DetailsLayout.Actions` қолданылады. Performance үшін route lazy loading, `BookCard` үшін `React.memo`, filtered/sorted дерек үшін `useMemo`, өшіру callback үшін `useCallback` қолданылған. Ескі монолит компоненттер route-тан жойылып, тек routing shell қалдырылған.
 
 ## 4. Тесттеу және қолжетімділік
 Жүйеде 8 Vitest/RTL тесті бар: 3 utility unit, 3 component және 2 user interaction. Жеке тесттер іздеу, сүзу, сорттау, state хабарлары және форма submit сценарийлерін тексереді.
 
-UI-де semantic tags, label мәтіндері, visible focus, alert/status хабарлары және keyboard басқаруға қолжетімді кнопкалар қолданылған. Lighthouse `/books` бетінде **96/100** accessibility score берді. 360, 768 және 1280 px еніне сыналғанда көлденең overflow болмады. Browser walkthrough POST, DELETE, іздеу және 404 route сценарийлерін тексерді; сынақ кітабы кейін өшірілді.
+UI-де ақ/қара негізгі палитра, көк акцент, қасиетті CSS cover art, semantic tags, label мәтіндері, visible focus, alert/status хабарлары және keyboard басқаруға қолжетімді кнопкалар қолданылған. Lighthouse `/books` бетінде **96/100** accessibility score берді. 360, 768 және 1280 px еніне сыналғанда 30 карточка және 18 жанрмен көлденең overflow болмады. Browser walkthrough POST, DELETE, іздеу және 404 route сценарийлерін тексерді; сынақ кітабы кейін өшірілді.
 
 ## 5. Техникалық шектеулер
 Жергілікті режимде localhost json-server қолданылады. Production режимде Vercel serverless `/api/books` endpoints жұмыс істейді. Фотосуреттер жоқ және кітаптар демонстрациялық дерек жиынымен толтырылған.

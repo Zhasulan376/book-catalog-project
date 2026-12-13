@@ -7,10 +7,23 @@ export default function HomePage() {
   const { data, loading, error } = useFetch(API_URL);
 
   return (
-    <section>
-      <p className="eyebrow">Кітапханалық каталог</p>
-      <h1 className="page-title">Сүйікті кітабыңды табыңыз</h1>
-      <p className="lead">Кітаптарды іздеңіз, жанр бойынша сүзіңіз және ерекше жазбаларды таңдаулыларға сақтаңыз.</p>
+    <section className="home-page">
+      <div className="home-hero">
+        <div className="home-hero__copy">
+          <p className="eyebrow">Кітапханалық каталог</p>
+          <h1>Келесі сүйікті кітабыңды табыңыз</h1>
+          <p>Жанрды таңдаңыз, кітап іздеңіз және өз таңдаулылар коллекцияңызды жинаңыз.</p>
+          <div className="home-hero__actions">
+            <Link className="btn btn--primary" to="/books">Каталогты қарау</Link>
+            <Link className="btn btn--secondary" to="/add">Кітап қосу</Link>
+          </div>
+        </div>
+        <div className="home-hero__books" aria-label="Таңдаулы кітабтар">
+          <div className="hero-book hero-book--one" />
+          <div className="hero-book hero-book--two" />
+          <div className="hero-book hero-book--three" />
+        </div>
+      </div>
       {loading && <LoadingState />}
       {error && <ErrorState message={error} />}
       {!loading && !error && data.length === 0 && <EmptyState message="Әзірге каталог бос." />}
